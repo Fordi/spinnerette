@@ -1,0 +1,17 @@
+<!-- client root document -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" width="600" initial-scale="2.0" user-scalable="no" />
+    <title>spinnerette app</title>
+    <script type="importmap">
+      ${JSON.stringify(await importMap())}
+    </script>
+    <script src="./index.ts" type="module"></script>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
