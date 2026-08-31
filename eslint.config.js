@@ -92,6 +92,14 @@ export default tseslint.config(
     },
   },
   {
+    files: ["**/*.d.ts"],
+    rules: {
+      // ambient declarations describing untyped JS internals legitimately
+      // fall back to `any` where the upstream module has no useful type.
+      "@typescript-eslint/no-explicit-any": "off",
+    },
+  },
+  {
     files: ["test/**/*.ts"],
     rules: {
       // test files intentionally use `any`/non-null assertions more freely

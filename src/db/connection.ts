@@ -1,6 +1,7 @@
 // build connection objects from connection strings
 import { resolve } from "node:path";
 import type { Knex } from "knex";
+import { NodeSQLite } from "./NodeSqlite.ts";
 
 const PROTOCOL_TO_CLIENT: Record<string, "mysql2" | "pg"> = {
   "mysql:": "mysql2",
@@ -29,7 +30,7 @@ const DEFAULT_PORTS: Record<string, number> = {
 export function buildConnectionFromUrl(url: string): Knex.Config {
   if (url === ":memory:") {
     return {
-      client: "better-sqlite3",
+      client: NodeSQLite,
       connection: { filename: ":memory:" },
       useNullAsDefault: true,
     };
@@ -37,7 +38,7 @@ export function buildConnectionFromUrl(url: string): Knex.Config {
   if (/^\.{1,2}\//.test(url)) {
     const filename = resolve(process.cwd(), url);
     return {
-      client: "better-sqlite3",
+      client: NodeSQLite,
       connection: { filename },
       useNullAsDefault: true,
     };
