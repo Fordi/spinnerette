@@ -26,10 +26,8 @@ The session cookie is a signed `cookie-session` cookie (HMAC'd with `SESSION_SEC
 
 There are exactly two roles: `user` and `admin`, stored on the `users.role` column.
 
-- **admin-only endpoints**: all Library create/update/delete (`POST|PUT|DELETE /libraries*`), all of `/config`.
-- **any authenticated principal**: starting/reading downloads, managing your own tokens, reading libraries.
-- Non-admin users only see their **own** downloads by default (`GET /downloads` implicitly filters to `requested_by = you` unless you're an admin); pass `?mine=true` explicitly if you want that filtering as an admin too.
-- Download ownership is enforced on read: `GET /downloads/:id` 403s if you're neither the requester nor an admin. The same check applies to WebSocket `subscribe`.
+- **admin-only endpoints**: all of `/config`.
+- **any authenticated principal**: managing your own tokens.
 
 ## Becoming an administrator
 

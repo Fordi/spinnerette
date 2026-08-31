@@ -17,7 +17,6 @@ const schema = z.object({
   DB_USER: z.string().optional(),
   DB_PASSWORD: z.string().optional(),
   DB_NAME: z.string().optional(),
-  STAGING_DIR: z.string().default("./staging"),
   ADMIN_GITHUB_LOGINS: z.string().default(""),
   BASE_PATH: z.string().default(""),
 });

@@ -6,13 +6,13 @@ On startup, `src/index.ts` looks for an env file to load (via Node's native `pro
 
 1. `.env.${NODE_ENV}` - e.g. `.env.production`, `.env.test` - lets you keep separate config per environment side by side in the same checkout.
 2. `.env` - the plain fallback.
-3. **Neither** - silently skipped. This is the normal case in Docker/most PaaS platforms, where the platform injects environment variables directly into the process and no `.env` file exists on disk at all; `loadEnv()` then just reads whatever's already in `process.env`.
+3. **Neither** - silently skipped. This is the normal case under most PaaS platforms, where the platform injects environment variables directly into the process and no `.env` file exists on disk at all; `loadEnv()` then just reads whatever's already in `process.env`.
 
-Variables already present in `process.env` are never overridden by a loaded file (Node's own `loadEnvFile` behavior) - so shell/platform-injected values always win over anything in a `.env*` file, which matters for the Docker Compose setup below (`environment:` entries there take priority over anything `.env` might also define for the same key).
+Variables already present in `process.env` are never overridden by a loaded file (Node's own `loadEnvFile` behavior) - so shell/platform-injected values always win over anything in a `.env*` file.
 
 ## Deploying as a systemd service
 
-Instead of Docker, the app can run as a **user-level** systemd service via [`sdn`](https://github.com/Fordi/sdn#sdn) (`@fordi-org/sdn`), a zero-config wrapper that generates a unit file from `package.json` and links it with `systemctl --user`. See sdn's own README for what it is and its full verb list (`install`, `uninstall`, `control <verb>`, `logs`); this repo only scripts the common path as `svc:*` in `package.json`:
+The app can run as a **user-level** systemd service via [`sdn`](https://github.com/Fordi/sdn#sdn) (`@fordi-org/sdn`), a zero-config wrapper that generates a unit file from `package.json` and links it with `systemctl --user`. See sdn's own README for what it is and its full verb list (`install`, `uninstall`, `control <verb>`, `logs`); this repo only scripts the common path as `svc:*` in `package.json`:
 
 ```sh
 cp .env.example .env
@@ -40,7 +40,7 @@ Without `enable-linger`, the service stops as soon as your last session for that
 
 ### Migrations under systemd
 
-Unlike the Docker image, there's currently no equivalent of the `Dockerfile`'s `CMD` chaining a migration step before start - `src/index.ts`'s own **first-boot auto-migration** (see [Operational notes](#operational-notes) below) still covers a fresh database automatically, but upgrading an already-initialized deployment needs an explicit, separate step:
+There's no automated migration step chained before a restart - `src/index.ts`'s own **first-boot auto-migration** (see [Operational notes](#operational-notes) below) still covers a fresh database automatically, but upgrading an already-initialized deployment needs an explicit, separate step:
 
 ```sh
 npm run migrate
@@ -57,7 +57,7 @@ BASE_PATH=/my-app
 
 What this affects:
 
-- Every REST route is mounted under the prefix (`GET /my-app/downloads`, not `GET /downloads`) - requests to the unprefixed path get a normal `404`, they're not silently accepted.
+- Every REST route is mounted under the prefix (`GET /my-app/config`, not `GET /config`) - requests to the unprefixed path get a normal `404`, they're not silently accepted.
 - The session cookie's `path` is scoped to the prefix, so it isn't sent on requests to other apps sharing the same domain.
 - WebSocket upgrade requests are only accepted on the configured prefix; an upgrade attempt outside it is rejected at the socket level before authentication even runs.
 - The post-login HTML redirect (after a successful GitHub OAuth callback) goes to `{BASE_PATH}/` instead of `/`.
@@ -100,7 +100,6 @@ Because the app's own routing already expects the `BASE_PATH` prefix, `proxy_pas
 | `GITHUB_CLIENT_SECRET` | **yes**  | -                    | From your GitHub OAuth App.                                                                                                            |
 | `GITHUB_CALLBACK_URL`  | **yes**  | -                    | Must exactly match the OAuth App's configured callback URL, including `BASE_PATH` if set.                                              |
 | `DATABASE_URL`         | **yes**  | -                    | Its scheme selects the driver (`mysql://` / `postgres://` / a relative sqlite path / `:memory:`). See [docs/database.md](database.md). |
-| `STAGING_DIR`          | no       | `./staging`          | Temporary per-download working directory; must be writable.                                                                            |
 | `ADMIN_GITHUB_LOGINS`  | no       | _(empty)_            | Comma-separated GitHub logins bootstrapped to `admin` on first login. See [docs/auth.md](auth.md#becoming-an-administrator).           |
 | `BASE_PATH`            | no       | _(empty, no prefix)_ | Mounts the whole API under a path prefix. See above.                                                                                   |
 

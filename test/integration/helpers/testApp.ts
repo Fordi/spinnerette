@@ -16,7 +16,6 @@ export const TEST_ENV: AppConfig = {
   GITHUB_CLIENT_SECRET: "test-client-secret",
   GITHUB_CALLBACK_URL: "http://localhost/auth/github/callback",
   DB_CLIENT: "better-sqlite3",
-  STAGING_DIR: "/tmp/spinnerette-test-staging",
   ADMIN_GITHUB_LOGINS: "",
   adminGithubLogins: [],
   BASE_PATH: "",

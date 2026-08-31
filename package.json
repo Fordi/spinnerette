@@ -1,7 +1,7 @@
 {
-  "name": "@fordi-org/spinnerette",
+  "name": "my-app",
   "version": "0.0.1",
-  "description": "Boilerplate project for a web app",
+  "description": "My awesome web app",
   "main": "bin/start.ts",
   "bin": "bin/start.ts",
   "exports": {
@@ -55,7 +55,6 @@
     "@types/node": "^26.1.1",
     "@types/supertest": "^7.2.1",
     "@types/ws": "^8.18.1",
-    "better-sqlite3": "^13.0.1",
     "c8": "^12.0.0",
     "eslint": "^10.8.0",
     "eslint-config-prettier": "^10.1.8",
@@ -80,7 +79,6 @@
     }
   },
   "allowScripts": {
-    "better-sqlite3@13.0.1": true,
     "esbuild@0.28.1": true
   }
 }

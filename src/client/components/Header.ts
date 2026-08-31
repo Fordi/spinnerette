@@ -5,7 +5,7 @@ import { html } from "../util/html.ts";
 export function Header(props: { me: Me; onLogout: () => void }) {
   return html`
     <header class="dashboard-header">
-      <h1>spinnerette</h1>
+      <h1>My App</h1>
       <div class="whoami">
         ${props.me.avatar_url ? html`<img class="avatar" src=${props.me.avatar_url} alt="" />` : null}
         <span>${props.me.display_name ?? props.me.github_login}</span>
